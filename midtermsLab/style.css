@@ -1,0 +1,462 @@
+
+/* ===================== CSS RESET & VARIABLES ===================== */
+*, 
+*::before, 
+*::after { 
+    box-sizing: 
+    border-box; 
+    margin: 0; 
+    padding: 0; 
+}
+
+:root {
+    --bg:        #0d1117;
+    --surface:   #161b22;
+    --surface2:  #1c2330;
+    --border:    #2d3748;
+    --accent:    #58a6ff;
+    --accent2:   #3fb950;
+    --accent3:   #d29922;
+    --accent4:   #f85149;
+    --text:      #e6edf3;
+    --text-muted:#8b949e;
+    --sidebar-w: 240px;
+    --font:      'Sora', sans-serif;
+    --mono:      'JetBrains Mono', monospace;
+}
+
+html, body {
+    height: 100%;
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+/* ===================== LAYOUT ===================== */
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ===================== SIDEBAR ===================== */
+.sidebar {
+    width: var(--sidebar-w);
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0; left: 0;
+    height: 100vh;
+    z-index: 100;
+}
+
+.sidebar-brand {
+    padding: 24px 20px 20px;
+    border-bottom: 1px solid var(--border);
+    height: 80px;
+}
+
+.sidebar-brand .school-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: 0.01em;
+}
+
+.brand-sub {
+    font-size: 10px;
+    color: var(--text-muted);
+    font-family: var(--mono);
+}
+
+/* Student Profile in Sidebar */
+.sidebar-profile {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #3fb950, #238636);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.profile-info .name {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.profile-info .id {
+    font-size: 10px;
+    color: var(--text-muted);
+    font-family: var(--mono);
+}
+
+/* Nav Links */
+.sidebar-nav {
+    flex: 1;
+    padding: 12px 0;
+}
+
+.nav-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 8px 20px 4px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 20px;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.15s;
+    border-left: 3px solid transparent;
+    margin: 1px 0;
+}
+
+.nav-link:hover {
+    color: var(--text);
+    background: var(--surface2);
+}
+
+.nav-link.active {
+    color: var(--accent);
+    background: rgba(88, 166, 255, 0.08);
+    border-left-color: var(--accent);
+}
+
+.nav-icon { font-size: 15px; width: 18px; text-align: center; }
+
+.sidebar-footer {
+    padding: 16px 20px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--text-muted);
+    font-family: var(--mono);
+}
+
+/* ===================== MAIN CONTENT ===================== */
+.main {
+    margin-left: var(--sidebar-w);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Topbar */
+.topbar {
+    height: 80px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky; top: 0;
+    z-index: 50;
+}
+
+.topbar-left {
+    display: flex;
+    flex-direction: column;
+}
+
+.page-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.breadcrumb {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-family: var(--mono);
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.badge-pill {
+    background: rgba(88, 166, 255, 0.12);
+    color: var(--accent);
+    border: 1px solid rgba(88, 166, 255, 0.25);
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 11px;
+    font-family: var(--mono);
+}
+
+/* Content Area */
+.content {
+    padding: 32px;
+    flex: 1;
+}
+
+.profile-container,
+.subjects-container {
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+}
+
+.subjects-container {
+    padding-bottom: 28px;
+}
+
+/* Stats Row */
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.stats-row.profile {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.stats-row.profile .stat-value {
+    font-size: 18px;
+}
+
+.stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.stat-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.stat-value {
+    font-size: 24px;
+    font-weight: 700;
+    font-family: var(--mono);
+    color: var(--text);
+}
+
+.stat-value.green  { color: var(--accent2); }
+.stat-value.blue   { color: var(--accent); }
+.stat-value.yellow { color: var(--accent3); }
+.stat-value.red    { color: var(--accent4); }
+
+/* Table Card */
+.table-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table-card-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.table-card-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.record-count {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-family: var(--mono);
+}
+
+/* Table */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table thead {
+    background: var(--surface2);
+}
+
+.data-table th {
+    padding: 10px 16px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+.data-table td {
+    padding: 11px 16px;
+    font-size: 13px;
+    color: var(--text);
+    border-top: 1px solid var(--border);
+    vertical-align: middle;
+}
+
+.data-table tbody tr:hover td {
+    background: rgba(255,255,255, 0.02);
+}
+
+/* Badges */
+.badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: var(--mono);
+}
+
+.badge-active     { background: rgba(63,185,80,0.15);  color: var(--accent2); }
+.badge-probation  { background: rgba(248,81,73,0.15);  color: var(--accent4); }
+.badge-enrollment { background: rgba(88,166,255,0.15); color: var(--accent); }
+.badge-events     { background: rgba(63,185,80,0.15);  color: var(--accent2); }
+.badge-holiday    { background: rgba(210,153,34,0.15); color: var(--accent3); }
+.badge-scholarship{ background: rgba(188,140,255,0.15);color: #bc8cff; }
+.badge-reminder   { background: rgba(255,255,255,0.1); color: var(--text-muted); }
+
+/* GPA coloring */
+.gpa-high   { color: var(--accent2); font-family: var(--mono); font-weight: 600; }
+.gpa-mid    { color: var(--accent3); font-family: var(--mono); font-weight: 600; }
+.gpa-low    { color: var(--accent4); font-family: var(--mono); font-weight: 600; }
+
+/* Grade coloring */
+.grade-high   { color: var(--accent2); font-family: var(--mono); font-weight: 700; }
+.grade-mid    { color: var(--accent3); font-family: var(--mono); font-weight: 700; }
+.grade-low    { color: var(--accent4); font-family: var(--mono); font-weight: 700; }
+
+/* Announcement cards */
+.ann-cards { display: flex; flex-direction: column; gap: 12px; padding: 16px; }
+
+.ann-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+.ann-date-col {
+    text-align: center;
+    flex-shrink: 0;
+    width: 48px;
+}
+
+.ann-day {
+    font-size: 22px;
+    font-weight: 700;
+    font-family: var(--mono);
+    color: var(--accent);
+    line-height: 1;
+}
+
+.ann-month {
+    font-size: 10px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-family: var(--mono);
+}
+
+.ann-body { flex: 1; }
+
+.ann-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+}
+
+.ann-msg {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+.ann-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+/* Schedule tag */
+.schedule-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+/* ID cell */
+.id-cell {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+/* Code cell */
+.code-cell {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 600;
+}
